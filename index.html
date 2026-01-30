@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing: The Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-900">
+  <div id="app">
+    <div id="game-ui" class="absolute top-0 left-0 w-full z-10 pointer-events-none">
+      <div class="flex justify-between items-start p-6">
+        <div class="bg-black/70 backdrop-blur-sm rounded-lg px-6 py-3 border border-gray-700">
+          <div class="text-gray-400 text-sm font-medium mb-1">Score</div>
+          <div id="score" class="text-white text-3xl font-bold">0</div>
+        </div>
+
+        <div class="bg-black/70 backdrop-blur-sm rounded-lg px-6 py-3 border border-gray-700">
+          <div class="text-gray-400 text-sm font-medium mb-1">Wave</div>
+          <div id="wave" class="text-white text-3xl font-bold">1</div>
+        </div>
+
+        <div class="bg-black/70 backdrop-blur-sm rounded-lg px-6 py-3 border border-gray-700">
+          <div class="text-gray-400 text-sm font-medium mb-1">Health</div>
+          <div id="health" class="text-white text-3xl font-bold">100</div>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-4">
+        <div class="bg-black/70 backdrop-blur-sm rounded-lg px-8 py-4 border border-gray-700">
+          <div class="text-gray-400 text-sm font-medium mb-2 text-center">Current Word</div>
+          <div id="current-word" class="text-white text-2xl font-mono tracking-wider text-center min-h-[2rem]"></div>
+          <div id="typed-text" class="text-green-400 text-2xl font-mono tracking-wider text-center min-h-[2rem] mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over" class="hidden absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black/80 z-20">
+      <div class="bg-gray-800 rounded-xl p-12 border-2 border-red-500 text-center max-w-md">
+        <h2 class="text-5xl font-bold text-red-500 mb-4">Game Over!</h2>
+        <p class="text-gray-300 text-xl mb-2">Final Score</p>
+        <p id="final-score" class="text-white text-4xl font-bold mb-2">0</p>
+        <p class="text-gray-400 text-lg mb-6">Wave <span id="final-wave">1</span></p>
+        <button
+          id="restart-btn"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors cursor-pointer pointer-events-auto"
+          tabindex="0"
+          aria-label="Restart game"
+        >
+          Play Again
+        </button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black/90 z-20">
+      <div class="bg-gray-800 rounded-xl p-12 border-2 border-blue-500 text-center max-w-2xl">
+        <h1 class="text-6xl font-bold text-blue-400 mb-6">Typing: The Game</h1>
+        <p class="text-gray-300 text-xl mb-8">Type the words displayed on enemies to destroy them before they reach you!</p>
+        <div class="text-gray-400 text-left mb-8 space-y-2">
+          <p class="text-lg">📝 Type the words exactly as shown</p>
+          <p class="text-lg">⚡ Destroy enemies before they reach you</p>
+          <p class="text-lg">🌊 Survive waves of increasingly difficult enemies</p>
+          <p class="text-lg">❤️ Don't let your health reach zero!</p>
+        </div>
+        <button
+          id="start-btn"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-lg text-2xl transition-colors cursor-pointer pointer-events-auto"
+          tabindex="0"
+          aria-label="Start game"
+        >
+          Start Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
